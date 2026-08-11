@@ -1136,21 +1136,35 @@ function closeEditPl(){document.getElementById('editPlOv').classList.add('hidden
 let session={questions:[],index:0,score:0,mode:'',catId:''};
 function shuffle(a){return a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);}
 let speedMode=false;
+function isQuizActive(){
+  const qs=document.getElementById('quizScreen');
+  return qs && !qs.classList.contains('hidden');
+}
 function toggleSpeedMode(){
   speedMode=!speedMode;
   document.getElementById('stageSpeedToggle').classList.toggle('active',speedMode);
+  if(session && isQuizActive()){
+    session.timed=speedMode;
+    if(speedMode){
+      clearQTimer();
+      startQTimer();
+    }else{
+      clearQTimer();
+      session.allFast=false;
+    }
+  }
 }
 function startCat(catId){
   const cat=CATS.find(c=>c.id===catId);
   const lim=Math.min(10,cat.q.length);
   const qs=shuffle(cat.q).slice(0,lim).map(q=>({...q,cn:cat.name}));
-  session={questions:qs,index:0,score:0,mode:'cat',catId,allCorrect:true,allFast:true,timed:speedMode};
+  session={questions:qs,index:0,score:0,mode:'cat',catId,allCorrect:true,allFast:speedMode,timed:speedMode};
   hideAll();document.getElementById('quizScreen').classList.remove('hidden');setStageMode('quiz');renderQ();
 }
 function handleDaily(){startDaily();}
 function startDaily(){
   let all=[];CATS.forEach(cat=>shuffle(cat.q).slice(0,5).forEach(q=>all.push({...q,cn:cat.name})));
-  session={questions:shuffle(all).slice(0,5),index:0,score:0,mode:'daily',catId:'',allCorrect:true,allFast:true,timed:speedMode};
+  session={questions:shuffle(all).slice(0,5),index:0,score:0,mode:'daily',catId:'',allCorrect:true,allFast:speedMode,timed:speedMode};
   hideAll();document.getElementById('quizScreen').classList.remove('hidden');setStageMode('quiz');renderQ();
 }
 function playAgain(){
