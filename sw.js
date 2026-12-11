@@ -1,5 +1,5 @@
 // Warda (وردة) offline service worker: network-first, cache fallback.
-var CACHE = 'warda-cache-1.1.0'; // change this with every release
+var CACHE = 'warda-cache-1.1.1'; // change this with every release
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
